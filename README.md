@@ -1,68 +1,57 @@
 # C2C Recruitment Outreach Automation System
 
-A Python-based automation tool that streamlines the recruiter outreach process for C2C (Corp-to-Corp) opportunities.
-
-The system automates LinkedIn recruiter post discovery, recruiter email extraction, job filtering, outreach email generation, and data storage.
+A Python-based recruitment outreach automation project designed to automate recruiter search, recruiter information extraction, job filtering, and outreach email generation for C2C opportunities.
 
 ---
 
 ## Features
 
-### LinkedIn Automation
-- Login through a browser session
-- Save session for future use
+### LinkedIn Search
+- Login and session management
 - Search recruiter posts using C2C keywords
-
-### Smart Job Filtering
-Filters recruiter posts based on:
-- US-based opportunities
-- Last 24 hours postings
-- Presence of recruiter email
-
-Excludes:
-- Bench marketing posts
-- Hotlist posts
-- Candidate marketing posts
-- Non-US opportunities
+- Automated scrolling and post collection
 
 ### Recruiter Information Extraction
 Extracts:
-- Recruiter Name
 - Recruiter Email
 - Job Title
 - Required Skills
-- Post URL
+- Post Information
 
-### Automated Email Generation
-- Creates personalized outreach emails
-- Builds skill-based hooks from job requirements
-- Attaches candidate resume
-- Prevents duplicate emails
-- Supports test mode for safe verification
+### Smart Filtering
+Filters recruiter posts based on:
+- US-based opportunities
+- Relevant job keywords
+
+Removes:
+- Bench marketing posts
+- Non-US opportunities
+- Posts without recruiter emails
+
+### Email Template Generation
+- Generates personalized recruiter outreach emails
+- Uses extracted skills from job requirements
+- Supports preview mode before sending
 
 ### Data Storage
-Maintains recruiter and outreach records using CSV files:
-- recruiters.csv
-- email_sent_history.csv
+Stores extracted recruiter information in CSV format.
 
 ---
 
 ## Project Workflow
 
 ```text
-LinkedIn Login
+LinkedIn Search
       ↓
-Search C2C Job Posts
+Recruiter Post Collection
       ↓
-Extract Recruiter Information
+Email & Skill Extraction
       ↓
-Apply Filters
+Filters Applied
       ↓
 Store Recruiter Data
       ↓
-Generate Personalized Email
-      ↓
-Send Outreach Email
+Generate Outreach Email
 ```
 
 ---
@@ -71,7 +60,6 @@ Send Outreach Email
 
 - Python
 - Playwright
-- Gmail SMTP
 - CSV Storage
 - Regular Expressions
 - Browser Automation
@@ -83,80 +71,34 @@ Send Outreach Email
 ```text
 c2c_outreach/
 │
-├── main.py                 # Main application entry point
-├── config.py               # Keywords, roles, filters
-├── linkedin_login.py       # LinkedIn login and session handling
-├── linkedin_scraper.py     # LinkedIn search and scraping
-├── extractor.py            # Email and skill extraction
-├── gmail_sender.py         # Email generation and sending
-├── storage.py              # CSV storage operations
-├── demo_data.py            # Demo/sample data
-├── requirements.txt        # Dependencies
-├── .env.example            # Environment configuration template
-├── recruiters.csv          # Generated recruiter database
+├── main.py
+├── config.py
+├── demo_data.py
+├── extractor.py
+├── gmail_sender.py
+├── linkedin_login.py
+├── linkedin_scraper.py
+├── storage.py
+├── requirements.txt
+├── .env.example
+├── recruiters.csv
 └── resume/
-    └── resume.pdf
 ```
 
 ---
 
 ## Installation
 
-### Clone Repository
-
-```bash
-git clone https://github.com/kavya045586-hash/C2C-Recruitment-Outreach-Automation-System.git
-cd C2C-Recruitment-Outreach-Automation-System
-```
-
-### Install Dependencies
-
 ```bash
 pip install -r requirements.txt
-```
-
-### Install Playwright Browser
-
-```bash
 playwright install chromium
 ```
 
 ---
 
-## Configuration
+## Run Project
 
-Copy:
-
-```text
-.env.example
-```
-
-to:
-
-```text
-.env
-```
-
-Update the values:
-
-```env
-GMAIL_EMAIL=your_email@gmail.com
-GMAIL_APP_PASSWORD=your_app_password
-```
-
-Place your resume at:
-
-```text
-resume/resume.pdf
-```
-
----
-
-## Running the Project
-
-### Demo Mode (Recommended)
-
-Runs on sample recruiter posts.
+### Demo Mode
 
 ```bash
 python main.py --demo
@@ -172,16 +114,6 @@ python main.py
 
 ## Demo Output
 
-The system:
-
-1. Loads recruiter posts
-2. Filters non-US posts
-3. Removes bench marketing posts
-4. Extracts recruiter emails
-5. Identifies required skills
-6. Generates personalized outreach emails
-7. Saves recruiter data
-
 Example:
 
 ```text
@@ -192,8 +124,31 @@ Post 4 skipped (bench/marketing post)
 Post 5 kept
 ```
 
+The system successfully:
+- Filters recruiter posts
+- Extracts recruiter emails
+- Extracts job skills
+- Stores recruiter data
+- Generates outreach email templates
+
 ---
 
-## Important Notes
+## Learning Outcomes
 
-- Use a Gmail App Password instead
+This project demonstrates:
+
+- Web Automation
+- Data Extraction
+- Information Filtering
+- Recruitment Workflow Automation
+- Python Application Development
+
+---
+
+## Author
+
+Kavya K N
+
+New Horizon College of Engineering
+
+Electronics and Communication Engineering
